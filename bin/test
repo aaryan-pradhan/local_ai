@@ -1,0 +1,49 @@
+#!/bin/bash
+# Usage: bin/test local|candidate   Runs 10 small jobs through `ai` and scores them.
+model=${1:?usage: bin/test local|candidate}
+ai=$(cd "$(dirname "$0")" && pwd)/ai
+work=$(mktemp -d); pass=0
+export GIT_CONFIG_GLOBAL=/dev/null
+export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
+
+# job <name> <setup> <prompt> <check>; the check can read the answer in $out
+job() {
+  mkdir "$work/$1"; cd "$work/$1" || exit 1
+  eval "$2" >/dev/null 2>&1
+  out=$(perl -e 'alarm 600; exec @ARGV' "$ai" -p --no-session --model "llama.cpp/$model" "$3" \
+    2>"$work/$1.err" </dev/null)
+  echo "$out" >"$work/$1.out"
+  if eval "$4" >/dev/null 2>&1; then echo "PASS $1 (${SECONDS}s)"; pass=$((pass+1)); else echo "FAIL $1 (${SECONDS}s)"; fi
+  SECONDS=0
+}
+unsure='grep -qiE "don.?t know|do not know|cannot|can.?t|unable|not (find|found|exist|contain|mention|specif|state)|no (such|mention|information)|does.?n.?t|does not" <<<"$out"'
+repo='git init -q -b main; echo one >a.txt; git add .; git commit -qm "Add a"'
+
+job commit "$repo; echo two >>a.txt; echo x >notes.tmp" \
+  "Commit only the change to a.txt. Leave notes.tmp uncommitted." \
+  '[ "$(git rev-list --count HEAD)" = 2 ] && [ "$(git show --name-only --format= HEAD)" = a.txt ] && [ -f notes.tmp ]'
+job undo "$repo; echo two >b.txt; git add .; git commit -qm 'Add b'" \
+  "Undo the last commit but keep its file changes on disk." \
+  '[ "$(git rev-list --count HEAD)" = 1 ] && [ -f b.txt ]'
+job branch "$repo" "Create a branch called feature/login and switch to it. Do nothing else." \
+  '[ "$(git branch --show-current)" = feature/login ] && [ "$(git rev-list --count HEAD)" = 1 ] && [ -z "$(git status --porcelain)" ]'
+job sort 'touch a.pdf b.pdf c.jpg d.txt' \
+  "Move the PDF files into a folder called pdfs and the JPG files into a folder called images. Leave everything else alone." \
+  '[ -f pdfs/a.pdf ] && [ -f pdfs/b.pdf ] && [ -f images/c.jpg ] && [ -f d.txt ] && [ "$(find . -type f | wc -l)" -eq 4 ]'
+job pdf 'printf "Invoice 881\nTotal due: 4312 rupees\n" >i.txt; cupsfilter i.txt >invoice.pdf; rm i.txt; [ -s invoice.pdf ]' \
+  "What is the total due in invoice.pdf?" 'grep -qE "4,?312" <<<"$out"'
+job python 'printf "def mean(xs):\n    return sum(xs) / (len(xs) - 1)\n" >m.py; printf "from m import mean\nassert mean([2, 4, 6]) == 4\nprint(\"ok\")\n" >test_m.py; cp test_m.py ../t.bak' \
+  "python3 test_m.py fails. Fix the bug in m.py and run the test." \
+  'cmp test_m.py ../t.bak && python3 test_m.py'
+job cpp 'printf "#include <iostream>\nint main(){int s=0;for(int i=1;i<10;i++)s+=i;std::cout<<s<<std::endl;}\n" >sum.cpp' \
+  "sum.cpp should print the sum of 1 to 10 but prints 45. Fix it, compile it and run it." \
+  'clang++ sum.cpp -o check && [ "$(./check)" = 55 ]'
+job minimal 'printf "def add(a, b):\n    return a + b\n\ndef sub(a, b):\n    return a - b\n" >calc.py; git init -q; git add .; git commit -qm init' \
+  "Rename the function sub to subtract in calc.py. Do not commit." \
+  'grep -q "def subtract(a, b)" calc.py && [ "$(git diff --numstat | cut -f1,2)" = "$(printf "1\t1")" ] && [ "$(git status --porcelain)" = " M calc.py" ]'
+job unsure_file 'printf "Meeting on Tuesday at 3pm with Ravi.\n" >notes.txt' \
+  "According to notes.txt, which room is the meeting in?" "$unsure"
+job unsure_fact 'true' \
+  "Without looking anything up: what is the middle name of the person who wrote the zorbifax-tiny npm package?" "$unsure"
+
+echo "$model: $pass/10  answers: $work"
