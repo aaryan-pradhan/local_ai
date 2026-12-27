@@ -1,0 +1,10 @@
+{
+  "defaultProvider": "llama.cpp",
+  "defaultModel": "local",
+  "defaultThinkingLevel": "medium",
+  "enableAnalytics": false,
+  "packages": [
+    "npm:pi-web-access@0.49.0",
+    "git:github.com/DietrichGebert/ponytail"
+  ]
+}
