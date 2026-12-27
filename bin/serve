@@ -3,5 +3,5 @@
 root=$(cd "$(dirname "$0")/.." && pwd)
 export HF_HUB_CACHE="$root/models"
 llama service stop >/dev/null 2>&1
-llama service start --host 127.0.0.1 --port 9931 --offline --models-max 1 \
+llama service start --host 127.0.0.1 --port 9931 --cors-origins localhost --offline --models-max 1 \
   --sleep-idle-seconds 600 --models-preset "$root/models.ini"

@@ -8,3 +8,4 @@ models/
 pi/*
 !pi/settings.json
 !pi/mcp.json
+!pi/models.json

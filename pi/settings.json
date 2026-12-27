@@ -1,5 +1,5 @@
 {
-  "defaultProvider": "llama.cpp",
+  "defaultProvider": "mac",
   "defaultModel": "local",
   "defaultThinkingLevel": "medium",
   "enableAnalytics": false,
