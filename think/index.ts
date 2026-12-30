@@ -6,14 +6,14 @@ import { listen } from "./listen.ts";
 const list = (numbers: number[]) => numbers.join(", ");
 
 function explain(r: Result): string {
-  if (r.verdict === "clash") return `⚠️ YOUR BELIEFS CLASH: ${list(r.because)} cannot all be true together. Change or drop one.`;
+  if (r.verdict === "clash") return `YOUR BELIEFS CLASH: ${list(r.because)} cannot all be true together. Change or drop one.`;
   if (r.verdict === "follows")
     return r.assumed
-      ? `✅ FOLLOWS, but only because belief ${list(r.because)} already says it. Why do you believe that?`
-      : `✅ FOLLOWS from ${list(r.because)}.`;
+      ? `FOLLOWS, but only because belief ${list(r.because)} already says it. Why do you believe that?`
+      : `FOLLOWS from ${list(r.because)}.`;
   const needs = r.needs.map((n) => `Belief ${n.belief} would lead there if you also believed: ${n.conditions.join("; ")}.`);
   return [
-    "❓ SOMETHING IS MISSING: the conclusion does not follow.",
+    "SOMETHING IS MISSING: the conclusion does not follow.",
     ...(r.opposite ? ["Your beliefs support the opposite."] : needs.length ? needs : ["No belief leads to this conclusion yet."]),
   ].join("\n");
 }

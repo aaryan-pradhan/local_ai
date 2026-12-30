@@ -24,7 +24,7 @@ Conclusion: must not take this job
 Then it gives the verdict:
 
 ```
-❓ SOMETHING IS MISSING: the conclusion does not follow.
+SOMETHING IS MISSING: the conclusion does not follow.
 Belief 1 would lead there if you also believed: this job leaves me no time for my family.
 ```
 
@@ -40,9 +40,9 @@ You never said whether this job leaves you no time. That is the thing to think a
 
 | Verdict | Meaning |
 |---|---|
-| ✅ Follows | If your beliefs are true, your conclusion must be too |
-| ⚠️ Clash | Your beliefs cannot all be true together |
-| ❓ Missing | Your beliefs are not enough to reach the conclusion |
+| Follows | If your beliefs are true, your conclusion must be too |
+| Clash | Your beliefs cannot all be true together |
+| Missing | Your beliefs are not enough to reach the conclusion |
 
 You make the decision. "Follows" does not mean that your beliefs are true or that the choice is right.
 
