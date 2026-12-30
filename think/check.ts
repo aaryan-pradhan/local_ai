@@ -12,13 +12,13 @@ export type Result =
   | { verdict: "missing"; needs: { belief: number; conditions: string[] }[]; opposite: boolean };
 
 // These inside a statement would be silently read as plain text, so they are refused.
-const unclear = /\b(or|and|if|then|unless|except|but|usually|normally|often|sometimes|probably|not|never|no|cannot|must|may|should|can)\b|\w+n['’]t\b/i;
+const unclear = /\b(or|and|if|then|unless|except|but|usually|normally|often|sometimes|probably|not|never|no|cannot|must|may|should|have to|has to)\b|\w+n['’]t\b/i;
 
 function clause(input: string): Clause {
   const text = input.trim().replace(/\s+/g, " ").replace(/[.,]+$/, "");
   const [, mode, what] = text.match(/^(?:(must not|must|may|not) )?(.*)$/i)!;
   const word = what.match(unclear)?.[0];
-  if (!what || word) throw new Error(`Rewrite "${text}": ${word ? `"${word}" is not allowed there` : "it is empty"}.`);
+  if (!what || word) throw new Error(`Rewrite "${text}": ${word ? `"${word}" is not allowed there. A statement may only start with not, must, must not or may` : "it is empty"}.`);
   return { mode: (mode?.toLowerCase() ?? "is") as Clause["mode"], what: what.toLowerCase(), text };
 }
 

@@ -69,6 +69,7 @@ test("wording that could be misread is refused instead of guessed at", () => {
     "Sam isn't harmed",
     "I must help",
     "I should help",
+    "I have to help",
     "",
   ]) assert.throws(() => check([unclear], "may cancel"), /Rewrite/, unclear);
   assert.throws(() => check(["I am tired"], "if tired, then may cancel"), /Rewrite/);
