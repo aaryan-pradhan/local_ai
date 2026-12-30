@@ -6,7 +6,8 @@
       "apiKey": "none",
       "models": [
         { "id": "local", "contextWindow": 32768, "maxTokens": 8192 },
-        { "id": "candidate", "contextWindow": 32768, "maxTokens": 8192 }
+        { "id": "candidate", "contextWindow": 32768, "maxTokens": 8192 },
+        { "id": "think", "contextWindow": 32768, "maxTokens": 8192 }
       ]
     }
   }

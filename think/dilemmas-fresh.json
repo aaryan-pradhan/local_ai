@@ -1,0 +1,12 @@
+[
+  ["follows", "If a friend asks me for honest feedback, I should give it. Ravi asked me for honest feedback. So I should give Ravi honest feedback."],
+  ["follows", "It's fine to quit a course if it is hurting my health. This course is hurting my health. So it's fine for me to quit it."],
+  ["follows", "I shouldn't lend money I can't afford to lose. I can't afford to lose this money. So I shouldn't lend it."],
+  ["follows", "If I promised to help and nobody else can do it, I have to help. I promised to help, and nobody else can do it. So I have to help."],
+  ["clash", "I have to go to my cousin's party because I promised. But going to the party would be wrong, because my father needs me that night. My conclusion is that I have to go to the party."],
+  ["clash", "If someone is family, I have to forgive them. My uncle is family. But if someone stole from us, I must not forgive them, and my uncle stole from us. My conclusion is that I have to forgive my uncle."],
+  ["missing", "My job is boring. My conclusion is that I should quit."],
+  ["missing", "If my roommate broke the rules, I can ask him to leave. I'm not sure he broke the rules. My conclusion is that I can ask him to leave."],
+  ["missing", "Lying to my parents would keep the peace. My conclusion is that it's okay to lie to them."],
+  ["missing", "It's okay to miss the exam if there is an emergency. There is no emergency. My conclusion is that it's okay to miss the exam."]
+]
