@@ -44,10 +44,9 @@ const examples: [string, object][] = [
     { facts: ["Lee is angry", "Lee is home"], actions: ["visit Lee"], rules: [{ if: ["F1"], then: "must not A1" }], unsure: ["F2"], known: ["F1"], duties: ["must A1"], conclusion: "must A1" }],
 ];
 
-async function ask(messages: object[], signal?: AbortSignal): Promise<string> {
+async function ask(messages: object[]): Promise<string> {
   const response = await fetch("http://127.0.0.1:9931/v1/chat/completions", {
     method: "POST",
-    signal,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       model: "think",
@@ -78,7 +77,7 @@ function spellOut(answer: string): Listed {
   };
 }
 
-export async function listen(said: string, signal?: AbortSignal): Promise<Listed> {
+export async function listen(said: string): Promise<Listed> {
   const messages = [
     { role: "system", content: instructions },
     ...examples.flatMap(([user, answer]) => [{ role: "user", content: user }, { role: "assistant", content: JSON.stringify(answer) }]),
@@ -86,7 +85,7 @@ export async function listen(said: string, signal?: AbortSignal): Promise<Listed
   ];
   let listed: Listed | undefined;
   for (let tries = 0; tries < 3; tries++) {
-    const answer = await ask(messages, signal);
+    const answer = await ask(messages);
     try {
       listed = spellOut(answer);
       check(listed.beliefs, listed.conclusion);
