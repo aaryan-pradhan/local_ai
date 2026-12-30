@@ -1,7 +1,4 @@
 {
-  "defaultProvider": "mac",
-  "defaultModel": "think",
-  "defaultThinkingLevel": "off",
   "enableAnalytics": false,
   "lastChangelogVersion": "1.7.0"
 }
