@@ -94,7 +94,7 @@ export async function listen(said: string, signal?: AbortSignal): Promise<Listed
     } catch (error) {
       messages.push(
         { role: "assistant", content: answer },
-        { role: "user", content: `${(error as Error).message}\nWrite the whole JSON again with this fixed. Word facts positively and use "not F1" for the opposite, in rules and in known.` },
+        { role: "user", content: `${(error as Error).message}\nWrite the whole JSON again with this fixed. Keep the meaning the same.` },
       );
     }
   }

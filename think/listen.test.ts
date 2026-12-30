@@ -26,13 +26,13 @@ test("a fact the model forgot to list is sent back to it", async () => {
 });
 
 test("wording the checker refuses is sent back to the model", async () => {
-  const requests = model({ ...empty, facts: ["the job leaves no time for family"], known: ["F1"] }, good);
+  const requests = model({ ...empty, facts: ["the job never leaves time for family"], known: ["F1"] }, good);
   assert.equal((await listen("...")).beliefs[1], "not the job leaves time for family");
-  assert.match(requests[1].at(-1)!.content, /"no" is not allowed/);
+  assert.match(requests[1].at(-1)!.content, /"never" is not allowed/);
 });
 
 test("the user gets the list to edit if the model cannot fix the wording", async () => {
-  const bad = { ...empty, facts: ["the job leaves no time for family"], known: ["F1"] };
+  const bad = { ...empty, facts: ["the job never leaves time for family"], known: ["F1"] };
   model(bad, bad, bad);
-  assert.equal((await listen("...")).beliefs[1], "the job leaves no time for family");
+  assert.equal((await listen("...")).beliefs[1], "the job never leaves time for family");
 });

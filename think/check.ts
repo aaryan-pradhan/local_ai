@@ -11,8 +11,9 @@ export type Result =
   | { verdict: "clash"; because: number[] }
   | { verdict: "missing"; needs: { belief: number; conditions: string[] }[]; opposite: boolean };
 
+// shortcut: "no" and "can't" stay part of the fact, so "I can" and "I can't" are not seen as opposites.
 // These inside a statement would be silently read as plain text, so they are refused.
-const unclear = /\b(or|and|if|then|unless|except|but|usually|normally|often|sometimes|probably|not|never|no|cannot|must|may|should|have to|has to)\b|\w+n['’]t\b/i;
+const unclear = /\b(or|and|if|then|unless|except|but|usually|normally|often|sometimes|probably|not|never|must|may|should|have to|has to)\b|\b(must|should)n['’]t\b/i;
 
 function clause(input: string): Clause {
   const text = input.trim().replace(/\s+/g, " ").replace(/[.,]+$/, "");
