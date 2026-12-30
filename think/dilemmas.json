@@ -2,7 +2,7 @@
   ["follows", "If a job makes me miss my kids growing up, I must not take it. This job would make me miss my kids growing up. So I must not take the job."],
   ["follows", "I think it's okay to keep a secret if telling it would hurt someone. Telling this one would hurt Maya. So it's okay for me to keep the secret."],
   ["follows", "If I borrowed the money and I can afford to repay it, I have to repay it. I did borrow it, and I can afford it. So I have to repay it."],
-  ["clash", "I should always tell my brother the truth about his business. I also believe it would be wrong to tell him the truth, because it would crush him. My conclusion is that I should tell him the truth."],
+  ["clash", "I should always tell my brother the truth about his business. I also believe it would be wrong to tell him the truth, because it would crush him. My conclusion is that I should tell him the truth.", true],
   ["clash", "If my mother is ill I have to move home. She is ill. But if I have a contract here, moving home would be wrong, and I do have a contract. My conclusion is that I have to move home."],
   ["missing", "If my friend lied to me on purpose, I'm allowed to end the friendship. She did lie to me, but I don't know if it was on purpose. My conclusion is that I'm allowed to end the friendship."],
   ["missing", "I'm unhappy in my city. My conclusion is that I have to move."],

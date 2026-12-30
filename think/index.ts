@@ -48,6 +48,12 @@ export default function (pi: ExtensionAPI) {
       if (!said) return ctx.ui.notify("First tell me what you believe and what you conclude.", "warning");
       ctx.ui.notify("Listing your beliefs...", "info");
       let { beliefs, conclusion } = await listen(said);
+      // A conclusion that is also a belief always "follows", which tells the user nothing.
+      if (beliefs.includes(conclusion)) {
+        const answer = await ctx.ui.select(`"${conclusion}" is your conclusion. Did you also mean it as a reason?`, ["No, it is only my conclusion", "Yes, I believe it separately"]);
+        if (!answer) return ctx.ui.notify("Nothing was checked.", "info");
+        if (answer.startsWith("No")) beliefs = beliefs.filter((belief) => belief !== conclusion);
+      }
       let draft: string | undefined;
       for (;;) {
         try {
