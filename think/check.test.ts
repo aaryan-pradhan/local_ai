@@ -66,11 +66,16 @@ test("wording that could be misread is refused instead of guessed at", () => {
     "not must cancel",
     "if tired may cancel",
     "Sam is not harmed",
-    "Sam isn't harmed",
+    "I shouldn't help",
     "I must help",
     "I should help",
     "I have to help",
     "",
   ]) assert.throws(() => check([unclear], "may cancel"), /Rewrite/, unclear);
   assert.throws(() => check(["I am tired"], "if tired, then may cancel"), /Rewrite/);
+});
+
+test("no and can't are kept as part of a fact", () => {
+  for (const fact of ["the job leaves no time for family", "I can't afford to lose this money", "I cannot sleep"])
+    assert.deepEqual(check([`if ${fact}, then must not go`, fact], "must not go"), { verdict: "follows", because: [1, 2], assumed: false });
 });

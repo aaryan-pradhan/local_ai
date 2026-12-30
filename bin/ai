@@ -1,6 +1,0 @@
-#!/bin/bash
-# Opens the local agent in the current folder. Arguments go to Pi, e.g. ai -p "sort these files"
-root=$(cd "$(dirname "$(realpath "$0")")/.." && pwd)
-export PI_CODING_AGENT_DIR="$root/pi" PI_OFFLINE=1
-curl -sf http://127.0.0.1:9931/health >/dev/null || "$root/bin/serve" >&2 || exit 1
-exec pi --no-skills --append-system-prompt "$root/instructions.md" "$@"

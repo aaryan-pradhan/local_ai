@@ -7,5 +7,4 @@ models/
 # Everything Pi writes (logins, chats, packages); only our settings are kept
 pi/*
 !pi/settings.json
-!pi/mcp.json
 !pi/models.json
