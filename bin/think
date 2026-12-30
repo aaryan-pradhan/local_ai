@@ -1,0 +1,11 @@
+#!/bin/bash
+# Opens the private thinking partner. It can only reach the model server on this Mac, never the internet.
+root=$(cd "$(dirname "$(realpath "$0")")/.." && pwd)
+chats=~/Private/think
+mkdir -p "$chats" && chmod 700 ~/Private "$chats" && cd "$chats" || exit 1
+export PI_CODING_AGENT_DIR="$root/pi" PI_OFFLINE=1
+curl -sf http://127.0.0.1:9931/health >/dev/null || "$root/bin/serve" >&2 || exit 1
+exec sandbox-exec -p '(version 1)(allow default)(deny network*)(allow network-outbound (remote ip "localhost:9931"))' \
+  pi --no-extensions --extension "$root/think/index.ts" --no-builtin-tools --no-skills --no-prompt-templates \
+  --no-context-files --session-dir "$chats" --model mac/think --thinking off \
+  --system-prompt "$(cat "$root/think/instructions.md")" "$@"
