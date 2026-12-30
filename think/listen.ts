@@ -1,4 +1,8 @@
 // Turns what the user said into belief lines for check.ts, using the local model.
+import { check } from "./check.ts";
+
+type Listed = { beliefs: string[]; conclusion: string };
+
 const letters = (kind: string, count: number) => Array.from({ length: count }, (_, i) => `${kind}${i + 1}`);
 const facts = letters("F", 8).flatMap((f) => [f, `not ${f}`]);
 const duties = letters("A", 5).flatMap((a) => [`must ${a}`, `must not ${a}`, `may ${a}`]);
@@ -40,7 +44,7 @@ const examples: [string, object][] = [
     { facts: ["Lee is angry", "Lee is home"], actions: ["visit Lee"], rules: [{ if: ["F1"], then: "must not A1" }], unsure: ["F2"], known: ["F1"], duties: ["must A1"], conclusion: "must A1" }],
 ];
 
-export async function listen(said: string, signal?: AbortSignal): Promise<{ beliefs: string[]; conclusion: string }> {
+async function ask(messages: object[], signal?: AbortSignal): Promise<string> {
   const response = await fetch("http://127.0.0.1:9931/v1/chat/completions", {
     method: "POST",
     signal,
@@ -50,18 +54,18 @@ export async function listen(said: string, signal?: AbortSignal): Promise<{ beli
       temperature: 0,
       max_tokens: 600,
       response_format: { type: "json_schema", json_schema: { name: "beliefs", strict: true, schema } },
-      messages: [
-        { role: "system", content: instructions },
-        ...examples.flatMap(([user, answer]) => [{ role: "user", content: user }, { role: "assistant", content: JSON.stringify(answer) }]),
-        { role: "user", content: said },
-      ],
+      messages,
     }),
   });
   if (!response.ok) throw new Error(`The model did not answer (${response.status}).`);
-  const found = JSON.parse((await response.json()).choices[0].message.content);
-  const spell = (coded: string) => coded.replace(/([FA])(\d)$/, (_, kind, number) => {
+  return (await response.json()).choices[0].message.content;
+}
+
+function spellOut(answer: string): Listed {
+  const found = JSON.parse(answer);
+  const spell = (coded: string) => coded.replace(/([FA])(\d)$/, (id, kind, number) => {
     const phrase = (kind === "F" ? found.facts : found.actions)[number - 1];
-    if (!phrase) throw new Error("The model lost track of the beliefs. Try /check again with simpler wording.");
+    if (!phrase) throw new Error(`You used ${id} but did not list it. Add it to ${kind === "F" ? "facts" : "actions"}.`);
     return phrase;
   });
   return {
@@ -72,4 +76,28 @@ export async function listen(said: string, signal?: AbortSignal): Promise<{ beli
     ],
     conclusion: spell(found.conclusion),
   };
+}
+
+export async function listen(said: string, signal?: AbortSignal): Promise<Listed> {
+  const messages = [
+    { role: "system", content: instructions },
+    ...examples.flatMap(([user, answer]) => [{ role: "user", content: user }, { role: "assistant", content: JSON.stringify(answer) }]),
+    { role: "user", content: said },
+  ];
+  let listed: Listed | undefined;
+  for (let tries = 0; tries < 3; tries++) {
+    const answer = await ask(messages, signal);
+    try {
+      listed = spellOut(answer);
+      check(listed.beliefs, listed.conclusion);
+      return listed;
+    } catch (error) {
+      messages.push(
+        { role: "assistant", content: answer },
+        { role: "user", content: `${(error as Error).message}\nWrite the whole JSON again with this fixed. Word facts positively and use "not F1" for the opposite, in rules and in known.` },
+      );
+    }
+  }
+  if (listed) return listed; // the approval box lets the user fix the wording
+  throw new Error("The model lost track of the beliefs. Try /check again with simpler wording.");
 }
