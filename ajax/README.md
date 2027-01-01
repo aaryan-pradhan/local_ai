@@ -14,7 +14,6 @@ It opens http://127.0.0.1:7860. In **Cookbook > Launch**, open Ajax-9B-GGUF and 
 - Context 32768. At 16384 Odysseus leaves almost no room for the chat, and Ajax forgets earlier messages.
 - Router On. It is a small model that picks the tools for each message and turns thinking off for simple ones. Without it, every chat starts by reading about 20,000 tokens.
 - Vision off.
-- Advanced: Parallel 2, and Extra args `--cache-ram 2048 --kv-unified`. The cache limit is 8 GB without this.
 
 After a launch, Odysseus has Ajax read its tools once. Chats are slow until that ends, so give it a few minutes.
 
