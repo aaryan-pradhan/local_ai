@@ -8,3 +8,7 @@ models/
 thinking/pi/*
 !thinking/pi/settings.json
 !thinking/pi/models.json
+
+# Odysseus, the app that runs Ajax (cloned, not ours)
+ajax/odysseus/
+ajax/models/
