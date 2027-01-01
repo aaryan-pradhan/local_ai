@@ -52,6 +52,6 @@ The Router time limit is 3 seconds by default. That is too short while the Mac i
 
 ## What it can reach
 
-With that setting off, Ajax cannot run commands, and its file tools stay inside the workspace folder. Odysseus enforces this, not macOS. If the setting is on, its commands can reach every file you can.
+With **Run commands without a sandbox** off, Ajax cannot run commands, and its file tools stay inside the workspace folder. Odysseus enforces this, not macOS. If it is on, its commands can reach every file you can.
 
 Web searches go to Google, Brave and DuckDuckGo.
