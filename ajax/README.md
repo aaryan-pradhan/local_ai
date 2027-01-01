@@ -9,7 +9,7 @@ cd ajax/odysseus
 ./start-macos.sh
 ```
 
-It opens http://127.0.0.1:7860. In **Cookbook**, launch Ajax with a context of 32768, then chat. Press Ctrl+C in the terminal to stop the app, and stop the model in Cookbook.
+It opens http://127.0.0.1:7860. In **Cookbook**, launch Ajax with Context 32768, Vision off and Router off, then chat. On a 16 GB Mac the defaults leave too little memory. Turn thinking off for quick questions: with it on, Ajax can spend over 1,000 tokens before it answers. Press Ctrl+C in the terminal to stop the app, and stop the model in Cookbook.
 
 ## First time
 
