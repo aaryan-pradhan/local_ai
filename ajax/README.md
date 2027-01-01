@@ -21,7 +21,13 @@ To stop, use **Cookbook > Active > Stop all**, then press Ctrl+C in the terminal
 
 ## First time
 
-1. Clone Odysseus: `git clone --depth 1 https://github.com/odysseus-dev/odysseus ajax/odysseus`
+1. Get the version of Odysseus tested here:
+
+   ```sh
+   git clone https://github.com/odysseus-dev/odysseus ajax/odysseus
+   git -C ajax/odysseus checkout f9c5f2e
+   ```
+
 2. Copy `.env.example` to `.env` inside it, then add:
 
    ```sh
