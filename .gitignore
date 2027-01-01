@@ -11,3 +11,4 @@ thinking/pi/*
 
 # Odysseus, the app that runs Ajax (cloned, not ours)
 ajax/odysseus/
+ajax/models/
