@@ -40,9 +40,15 @@ To stop, use **Cookbook > Active > Stop all**, then press Ctrl+C in the terminal
 
 3. Create the folder `~/Ajax Private`.
 4. Before the first chat, turn off **Settings > Agent Tools > Agent > Run commands without a sandbox**.
-5. In **Cookbook**, download "GGUF 4-bit, 7 GB". The first launch with Router On also downloads Router (2.6 GB, kept in `~/.local/share/odysseus/ajax-router`).
+5. In **Cookbook**, download "GGUF 4-bit, 7 GB".
 
 The Router time limit is 3 seconds by default. That is too short while the Mac is busy, and Odysseus then goes on without Router for 10 minutes.
+
+## Files outside this folder
+
+- `~/.local/share/odysseus/ajax-router`: Router, 2.6 GB. The first launch with Router On downloads it.
+- `~/.agent-browser`: the browser Odysseus uses, about 400 MB.
+- `~/Ajax Private`: the folder you share with Ajax.
 
 ## What it can reach
 
