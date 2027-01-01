@@ -9,7 +9,16 @@ cd ajax/odysseus
 ./start-macos.sh
 ```
 
-It opens http://127.0.0.1:7860. In **Cookbook**, launch Ajax with Context 32768, Vision off and Router off, then chat. On a 16 GB Mac the defaults leave too little memory. Turn thinking off for quick questions: with it on, Ajax can spend over 1,000 tokens before it answers. Press Ctrl+C in the terminal to stop the app, and stop the model in Cookbook.
+It opens http://127.0.0.1:7860. In **Cookbook > Launch**, open Ajax-9B-GGUF and use these settings on a 16 GB Mac:
+
+- Context 32768. At 16384 Odysseus leaves almost no room for the chat, and Ajax forgets earlier messages.
+- Router On. It is a small model that picks the tools for each message and turns thinking off for simple ones. Without it, every chat starts by reading about 20,000 tokens.
+- Vision off.
+- Advanced: Parallel 2, and Extra args `--cache-ram 2048 --kv-unified`. The cache limit is 8 GB without this.
+
+After a launch, Odysseus has Ajax read its tools once. Chats are slow until that ends, so give it a few minutes.
+
+To stop, use **Cookbook > Active > Stop all**, then press Ctrl+C in the terminal.
 
 ## First time
 
@@ -21,11 +30,14 @@ It opens http://127.0.0.1:7860. In **Cookbook**, launch Ajax with Context 32768,
    LOCALHOST_BYPASS=false
    ODYSSEUS_WORKSPACE_DEFAULT=/Users/<you>/Ajax Private
    HF_HOME=/path/to/local_ai/ajax/models
+   ODYSSEUS_SPEC_ROUTER_TIMEOUT=20
    ```
 
 3. Create the folder `~/Ajax Private`.
 4. Before the first chat, turn off **Settings > Agent Tools > Agent > Run commands without a sandbox**.
-5. In **Cookbook**, download "GGUF 4-bit, 7 GB".
+5. In **Cookbook**, download "GGUF 4-bit, 7 GB". The first launch with Router On also downloads Router (2.6 GB, kept in `~/.local/share/odysseus/ajax-router`).
+
+The Router time limit is 3 seconds by default. That is too short while the Mac is busy, and Odysseus then goes on without Router for 10 minutes.
 
 ## What it can reach
 
