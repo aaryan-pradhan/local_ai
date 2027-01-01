@@ -5,6 +5,6 @@
 models/
 
 # Everything Pi writes (logins, chats, packages); only our settings are kept
-pi/*
-!pi/settings.json
-!pi/models.json
+thinking/pi/*
+!thinking/pi/settings.json
+!thinking/pi/models.json
